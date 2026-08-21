@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --color-surface: #f4f1eb;
+  --color-surface-bright: #fcf9f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3ed;
+  --color-surface-container: #f0eee8;
+  --color-surface-container-high: #ebe8e2;
+  --color-surface-container-highest: #e5e2dc;
+  --color-surface-dim: #dcdad4;
+  --color-surface-tint: #5f5e5e;
+
+  --color-primary: #181818;
+  --color-on-primary: #ffffff;
+  --color-secondary: #5f5a52;
+  --color-on-secondary: #ffffff;
+  --color-accent: #c65d47;
+  --color-accent-dim: #9a6245;
+
+  --color-outline: #747878;
+  --color-outline-variant: #d8d3c9;
+
+  --spacing-section-v-lg: 120px;
+  --spacing-section-v-md: 80px;
+  --spacing-gutter: 24px;
+  --spacing-margin-h-desktop: 64px;
+  --spacing-margin-h-mobile: 24px;
+}
+
+html {
+  background-color: #f4f1eb;
+  color: #181818;
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #f4f1eb;
+  color: #181818;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f1eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d3c9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5f5a52;
+}
+
+/* Typography Utility Classes */
+.font-garamond {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.font-manrope {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Blueprint Grid Overlay */
+.blueprint-grid-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(24, 24, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 24, 0.05) 1px, transparent 1px);
+  pointer-events: none;
+}
+
+.blueprint-grid-active {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(198, 93, 71, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 93, 71, 0.12) 1px, transparent 1px);
+}
+
+/* Image Zoom on Container Hover */
+.img-zoom-container {
+  overflow: hidden;
+}
+
+.img-zoom {
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-zoom-container:hover .img-zoom {
+  transform: scale(1.04);
+}
+
+/* Hover Underline Animation */
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Text reveal & keyframes */
+@keyframes revealUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-reveal-up {
+  animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* Architectural Border Utilities */
+.border-architectural {
+  border-color: #d8d3c9;
+}
+
+.border-architectural-t {
+  border-top: 1px solid #d8d3c9;
+}
+
+.border-architectural-b {
+  border-bottom: 1px solid #d8d3c9;
+}
+
+.border-architectural-l {
+  border-left: 1px solid #d8d3c9;
+}
+
+.border-architectural-r {
+  border-right: 1px solid #d8d3c9;
+}
